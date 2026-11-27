@@ -1,0 +1,28 @@
+Filesystem               Type  Size  Used Avail Use% Mounted on
+/dev/vdd1                ext4  2.0G  552K  1.9G   1% /data
+/dev/mapper/data_vg-web  ext4  2.8G  536K  2.7G   1% /srv/www
+/dev/mapper/data_vg-logs ext4  974M  280K  906M   1% /srv/logs
+NAME      TYPE  SIZE USED PRIO
+/swap.img file    2G   0B   -1
+/swapfile file 1024M   0B   -1
+20
+group quota on /data (/dev/vdd1) is on
+user quota on /data (/dev/vdd1) is on
+project quota on /data (/dev/vdd1) is off
+*** Report for user quotas on device /dev/vdd1
+Block grace time: 7days; Inode grace time: 7days
+                        Space limits                File limits
+User            used    soft    hard  grace    used  soft  hard  grace
+----------------------------------------------------------------------
+root      --     20K      0K      0K              2     0     0       
+student   --      4K    200M    250M              1     0     0       
+
+
+  UNIT                 LOAD   ACTIVE SUB    DESCRIPTION
+● quotaon@data.service loaded failed failed Enable File System Quotas
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+1 loaded units listed.

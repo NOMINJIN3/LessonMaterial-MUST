@@ -1,0 +1,4 @@
+Filesystem               Type  Size  Used Avail Use% Mounted on
+/dev/vdd1                ext4  2.0G  532K  1.9G   1% /data
+/dev/mapper/data_vg-web  ext4  2.0G  536K  1.8G   1% /srv/www
+/dev/mapper/data_vg-logs ext4  974M  280K  906M   1% /srv/logs

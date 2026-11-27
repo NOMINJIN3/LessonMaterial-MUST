@@ -1,0 +1,7 @@
+Nov 27 08:11:39 ubuntu systemd[1]: Starting quotaon@data.service - Enable File System Quotas...
+Nov 27 08:11:39 ubuntu quotaon[1023]: quotaon: Cannot stat() mounted device tmpfs: No such file or directory
+Nov 27 08:11:39 ubuntu quotaon[1023]: quotaon: Cannot stat() mounted device tmpfs: No such file or directory
+Nov 27 08:11:39 ubuntu quotaon[1023]: quotaon: using . on /dev/vdd1 [/data]: File exists
+Nov 27 08:11:39 ubuntu systemd[1]: quotaon@data.service: Main process exited, code=exited, status=1/FAILURE
+Nov 27 08:11:39 ubuntu systemd[1]: quotaon@data.service: Failed with result 'exit-code'.
+Nov 27 08:11:39 ubuntu systemd[1]: Failed to start quotaon@data.service - Enable File System Quotas.

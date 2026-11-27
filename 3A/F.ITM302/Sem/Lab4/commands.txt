@@ -1,0 +1,333 @@
+    1  ls
+    2  pwd
+    3  cd nomi
+    4  cd home
+    5  ls
+    6  pwd
+    7  sudo apt update
+    8  sudo apt install ubuntu-desktop -y
+    9  sudo reboot
+   10  ls
+   11  pwd
+   12  cd Desktop/
+   13  ls
+   14  clear
+   15  cd ..
+   16  exit
+   17  ip a
+   18  ping -c 4 192.168.122.119
+   19  clear
+   20  ping -c 4 192.168.122.119\
+   21  clear
+   22  ping -c 4 192.168.122.119\
+   23  clear
+   24  ping -c 4 192.168.122.119
+   25  sudo cp -r ~/soyombo-os/branding/sounds/soyombo /usr/share/sounds/
+   26  canberra-gtk-play -i desktop-login -d "Soyombo Test" --theme=soyombo
+   27  exit
+   28  sudo ufw status
+   29  exit
+   30  pwd
+   31  hostname
+   32  hostnamectl 
+   33  clear
+   34  pwd
+   35  hostnamectl 
+   36  VBoxManage list vms
+   37  clear
+   38  sudo powefoff
+   39  sudo poweroff
+   40  clear
+   41  CLEAR
+   42  clear
+   43  sudo systemctl enable --now sshd
+   44  clear
+   45  exit
+   46  ip -br addr
+   47  clear
+   48  exit
+   49  clear
+   50  sudo ufw status
+   51  exit
+   52  whoami
+   53  hostname
+   54  ip -br addr
+   55  ping -c 4 192.168.122.119
+   56  clear
+   57  ssh nomi@192.168.122.119
+   58  clear
+   59  ssh nomi@192.168.122.119
+   60  sudo systemctl enable --now sshd
+   61  systemctl status sshd
+   62  ssh nomi@192.168.122.119
+   63  clear
+   64  ssh nomi@192.168.122.119
+   65  sudo systemctl enable --now ssh
+   66  systemctl status sshd
+   67  ssh nomi@192.168.122.119
+   68  clear
+   69  ssh nomi@192.168.122.119
+   70  clear
+   71  ssh nomi@192.168.122.119
+   72  clear
+   73  virsh list --all
+   74  mkdir -p ~/lab3
+   75  { date; hostnamectl; uname -r; lsblk -f; df -hT -x tmpfs; findmnt --real; cat /etc/fstab; systemctl get-default; systemctl --failed; ip -br addr; ip route; } > ~/lab3/baseline_$(hostname).txt 2>&1
+   76  sudo cp /etc/fstab /etc/fstab.lab3.bak
+   77  ls /boot/vmlinuz-*
+   78  sudo cp /etc/default/grub.bak
+   79  sudo cp /etc/default/grub /etc/default/grub.bak
+   80  clear
+   81  sudo cp /etc/default/grub /etc/default/grub.bak
+   82  sudo sed -i 's/^GRUB_TIMEOUT_STYLE=.*/GRUB_TIMEOUT_STYLE=menu/;
+   83  s/^GRUB_TIMEOUT=.*/GRUB_TIMEOUT=10/' /etc/default/grub
+   84  grep -E "^GRUB_TIMEOUT" /etc/default/grub
+   85  sudo update-grub
+   86  sudo reboot
+   87  clear
+   88  sudo reboot
+   89  sudo systemctl reboot -i
+   90  sudo passwd -S root
+   91  clear
+   92  echo "UUID=11111111-2222-3333-4444-555555555555 /srv/backupdisk ext4 defaults 0 2" | sudo tee -a /etc/fstab
+   93  sudo mkdir -p /srv/backupdisk
+   94  sudo findmnt --verify 
+   95  sudo systemctl reboot -i
+   96  nano /etc/fstab
+   97  tail -3 /etc/fstab
+   98  findmnt --verify
+   99  sync
+  100  exec /sbin/init 
+  101  nano /etc/fstab
+  102  tail -3 /etc/fstab
+  103  findmnt --verify
+  104  sudo findmnt --verify
+  105  [200~systemctl --failed
+  106  systemctl --failed
+  107  journalctl --list-boots | tail -5
+  108  clear
+  109  systemctl --failed
+  110  journalctl --list-boots | tail -5
+  111  journalctl -b -2 -p err --no-pager | head -30
+  112  journalctl -b -2 --no-pager | grep -i -E "backupdisk|dev-disk|Timed out" | head
+  113  diff /etc/fstab.lab3.bak /etc/fstab
+  114  clear
+  115  sudo poeroff
+  116  sudo poweroff
+  117  lsblk
+  118  clear
+  119  sudo pvcreate /dev/sdb
+  120  clear
+  121  sudo pvcreate /dev/vdb
+  122  sudo vgcreate data_vg /dev/vdb
+  123  sudo lvcreate -n share -L 1.2G data_vg
+  124  sudo mkfs.ext4 -L share /dev/data_vg/share
+  125  sudo mkdir -p /data/share
+  126  echo "/dev/data_vg/share /data/share ext4 defaults,nofail 0 2" | sudo tee -a /etc/fstab
+  127  sudo findmnt --verify
+  128  sudo mount -a && df -hT /data/share
+  129  sudo vgs; sudo lvs
+  130  cle
+  131  clear
+  132  sudo vgs; sudo lvs
+  133  sudo systemctl daemon-reload
+  134  clear
+  135  sudo mkdir -p /data/share/finance
+  136  echo "Q3 тайлан - $(hostname)" | sudo tee /data/share/finance/report_q3.txt
+  137  sha256sum /data/share/finance/report_q3.txt
+  138  sudo lvcreate -s -n share_snap -L 300M /dev/data_vg/share
+  139  sudo lvs
+  140  sudo rm /data/share/finance/report_q3.txt
+  141  ls -l /data/share/finance/
+  142  sudo mkdir -p /mnt/snap
+  143  sudo mount -o ro /dev/data_vg/share_snap /mnt/snap
+  144  ls -l /mnt/snap/finance/ 
+  145  sudo cp -a /mnt/snap/finance/report_q3.txt /data/share/finance/
+  146  sha256sum /data/share/finance/report_q3.txt
+  147  sudo umount /mnt/snap && sudo lvremove -y /dev/data_vg/share_snap
+  148  sudo lvs
+  149  sudo fallocate -l 950M /data/share/bigfile.bin
+  150  df -h /data/share
+  151  sudo pvcreate /dev/vdc
+  152  sudo vgextend data_vg /dev/vdc
+  153  sudo vgs
+  154  sudo lvextend -r -L +1.5G /dev/data_vg/share
+  155  df -h /data/share
+  156  sudo rm /data/share/bigfile.bin
+  157  df -h /data/share
+  158  sudo vgs; sudo lvs
+  159  clear
+  160  sudo poweroff
+  161  sudo apt install -y mdadm
+  162  mkdir -p ~/lab3/raid && truncate -s 512M ~/lab3/raid/d{1,2,3}.img
+  163  for i in 1 2 3; do sudo losetup -fP --show ~/lab3/raid/d$i.img; done
+  164  sudo mdadm --create /dev/md10 --level=1 --raid-devices=2 /dev/loopA /dev/loopB
+  165  sudo mdadm --create /dev/md10 --level=1 --raid-devices=2 /dev/loop10 /dev/loop11
+  166  cat /proc/mdstat
+  167  clea
+  168  clear
+  169  sudo mkfs.ext4 -q /dev/md10 && sudo mkdir -p /mnt/raid && sudo mount /dev/md10 /mnt/raid
+  170  sudo cp -a /etc /mnt/raid/etc-copy && sudo du -sh /mnt/raid/etc-copy
+  171  sudo mdadm /dev/md10 --fail /dev/loop11
+  172  clear
+  173  sudo mdadm /dev/md10 --fail /dev/loop11
+  174  cat /proc/mdstat
+  175  losetup -a | grep raid
+  176  ls ~/lab3/raid/
+  177  for i in 1 2 3; do sudo losetup -fP --show ~/lab3/raid/d$i.img; done
+  178  sudo mdadm --create /dev/md10 --level=1 --raid-devices=2 /dev/loop10 /dev/loop11
+  179  cat /proc/mdstat
+  180  cat /proc/mdstat
+  181  clear
+  182  sudo mdadm --stop /dev/md10
+  183  sudo mdadm --zero-superblock /dev/loop10 /dev/loop11 /dev/loop12
+  184  cat /proc/mdstat
+  185  sudo mdadm --create /dev/md10 --level=1 --raid-devices=2 /dev/loop10 /dev/loop11
+  186  cat /proc/mdstat
+  187  sudo mkfs.ext4 -q /dev/md10 && sudo mkdir -p /mnt/raid && sudo mount /dev/md10 /mnt/raid
+  188  sudo cp -a /etc /mnt/raid/etc-copy && sudo du -sh /mnt/raid/etc-copy
+  189  clear
+  190  sudo mdadm /dev/md10 --fail /dev/loop11
+  191  cat /proc/mdstat
+  192  sudo mdadm --detail /dev/md10 | grep -E "State|Failed|Active"
+  193  ls /mnt/raid/etc-copy | head -3
+  194  clear
+  195  sudo mdadm /dev/md10 --remove /dev/loop11
+  196  sudo mdadm /dev/md10 --add /dev/loop12
+  197  cat /proc/mdstat
+  198  sudo mdadm --detail /dev/md10 | grep -E "State|Failed|Active"
+  199  sudo umount /mnt/raid && sudo mdadm --stop /dev/md10
+  200  sudo mdadm --zero-superblock /dev/loop10 /dev/loop11 /dev/loop12
+  201  sudo losetup -d /dev/loop10 /dev/loop11 /dev/loop12
+  202  cat /proc/mdstat
+  203  lsblk -f | tee before_cleanup.txt
+  204  sudo vgs; sudo lvs
+  205  grep -n share /etc/fstab
+  206  sudo cp /etc/fstab /etc/fstab.bak
+  207  sudo umount /data/share
+  208  sudo nano /etc/fstab
+  209  sudo findmnt --verify
+  210  sudo systemctl daemon-reload
+  211  sudo lvremove -y data_vg/share
+  212  sudo vgremove data_vg
+  213  sudo pvremove /dev/vdb /dev/vdc
+  214  sudo vgs
+  215  lsblk -f
+  216  clear
+  217  sudo parted /dev/vdd --script mklabel gpt mkpart data ext4 1MiB 100%
+  218  sudo mkfs.ext4 -L data /dev/vdd1
+  219  sudo mkdir -p /data
+  220  sudo mount /dev/vdd1 /data
+  221  df -hT /data
+  222  sudo pvcreate /dev/vdb /dev/vdc
+  223  sudo vgcreate data_vg /dev/vdb /dev/vdc
+  224  sudo pvs | tee pvs.txt
+  225  sudo vgs | tee vgs.txt
+  226  sudo lvcreate -n web  -L 2G data_vg
+  227  sudo lvcreate -n logs -L 1G data_vg
+  228  sudo mkfs.ext4 /dev/data_vg/web
+  229  sudo mkfs.ext4 /dev/data_vg/logs
+  230  sudo mkdir -p /srv/www /srv/logs
+  231  sudo lvs | tee lvs.txt
+  232  sudo blkid /dev/vdd1 /dev/data_vg/web /dev/data_vg/logs | tee blkid.txt
+  233  sudo cp /etc/fstab /etc/fstab.bak.lab4
+  234  sudo tee -a /etc/fstab <<'EOF'
+  235  # Lab4
+  236  UUID=708b4cfd-34dc-4d00-a7bb-a1f3543dffdf  /data      ext4  defaults,usrquota,nofail  0 2
+  237  UUID=0d0f0bd9-df99-4350-9590-803dfdd39a63  /srv/www   ext4  defaults,nofail           0 2
+  238  UUID=b3b4b9dd-8695-4970-8f77-8900bf754d6c  /srv/logs  ext4  defaults,nofail           0 2
+  239  EOF
+  240  sudo findmnt --verify
+  241  sudo systemctl daemon-reload
+  242  sudo umount /data
+  243  sudo mount -a
+  244  df -hT /data /srv/www /srv/logs | tee df_step2.txt
+  245  findmnt /data -o TARGET,OPTIONS
+  246  cp /etc/fstab fstab.txt
+  247  git add . && git commit -m "Step 1-2: /data partition, data_vg, web/logs LV, fstab UUID"
+  248  git config --global user.name "Nominjin"
+  249  git config --global user.email "ts.nominjin2006@gmail.com"
+  250  free -h | tee swap_before.txt
+  251  sudo fallocate -l 1G /swapfile
+  252  sudo chmod 600 /swapfile
+  253  sudo mkswap /swapfile
+  254  sudo swapon /swapfile
+  255  swapon --show
+  256  grep swapfile /etc/fstab || echo '/swapfile  none  swap  sw  0 0' | sudo tee -a /etc/fstab
+  257  echo 'vm.swappiness=20' | sudo tee /etc/sysctl.d/99-swappiness.conf
+  258  sudo sysctl --system > /dev/null
+  259  cat /proc/sys/vm/swappiness
+  260  sudo findmnt --verify
+  261  swapon --show > swap_after.txt; free -h >> swap_after.txt
+  262  git add . && git commit -m "Step 3: 1G swapfile, swappiness=20"
+  263  sudo apt install -y quota
+  264  sudo adduser student
+  265  sudo mkdir /data/student && sudo chown student:student /data/student
+  266  sudo mount -o remount /data
+  267  sudo quotacheck -cum /data
+  268  ls -la /data                       # aquota.user үүссэн эсэхийг харах
+  269  sudo umount /data
+  270  sudo tune2fs -O quota /dev/vdd1
+  271  sudo tune2fs -l /dev/vdd1 | grep -i features   # "quota" гэж харагдах ёстой
+  272  sudo mount /data
+  273  sudo systemctl daemon-reload
+  274  df -hT /data                        # /dev/vdd1 холбогдсон эсэх
+  275  sudo rm -f /data/aquota.user
+  276  sudo quotaon -p /data
+  277  sudo setquota -u student 204800 256000 0 0 /data
+  278  sudo repquota -s /data 2>/dev/null | tee quota_set.txt
+  279  sudo -u student dd if=/dev/zero of=/data/student/a.bin bs=1M count=220 2>&1 | tee quota_test.txt
+  280  sudo -u student quota -s 2>/dev/null | tee -a quota_test.txt
+  281  sudo -u student dd if=/dev/zero of=/data/student/b.bin bs=1M count=100 2>&1 | tee -a quota_test.txt
+  282  sudo -u student quota -s 2>/dev/null | tee -a quota_test.txt
+  283  ls -lh /data/student | tee -a quota_test.txt
+  284  sudo rm /data/student/*.bin
+  285  git add . && git commit -m "Step 4: ext4 quota, student 200M/250M, exceed test"
+  286  sudo dd if=/dev/urandom of=/srv/www/t.bin bs=1M count=200
+  287  sha256sum /srv/www/t.bin | tee sha_before.txt
+  288  { df -h /srv/www; sudo vgs data_vg; sudo lvs data_vg; } 2>/dev/null | tee extend_before.txt
+  289  sudo lvextend -r -L +900M /dev/data_vg/web
+  290  { df -h /srv/www; sudo vgs data_vg; sudo lvs data_vg; } 2>/dev/null | tee extend_after.txt
+  291  sha256sum /srv/www/t.bin | tee sha_after.txt
+  292  diff sha_before.txt sha_after.txt && echo "Өгөгдөл бүрэн бүтэн ✅"
+  293  sudo rm /srv/www/t.bin
+  294  git add . && git commit -m "Step 5: lvextend -r +900M web online, sha256 verified"
+  295  exit
+  296  df -hT
+  297  df -i
+  298  sudo du -xh --max-depth=1 / 2>/dev/null | sort -h | tail -10
+  299  sudo vgs
+  300  lsblk
+  301  sudo apt clean
+  302  sudo apt autoremove --purge -y
+  303  sudo journalctl --vacuum-size=100M
+  304  rm -rf ~/.cache/*
+  305  sudo lsof +L1 
+  306  df -hT
+  307  sudo lvextend -r -l +100%FREE /dev/ubuntu-vg/ubuntu-lv
+  308  mkdir ~/Lab4 && cd ~/Lab4 && git init && git branch -m main
+  309  script -a lab4_session.log
+  310  sudo reboot
+  311  sudo rebooot
+  312  sudo reboot
+  313  { df -hT /data /srv/www /srv/logs; swapon --show; cat /proc/sys/vm/swappiness; sudo quotaon -p /data; sudo repquota -s /data; systemctl --failed; } 2>/dev/null | tee after_reboot.txt
+  314  journalctl -b -u quotaon@data.service --no-pager | tee quotaon_error.txt
+  315  sudo systemctl mask quotaon@data.service
+  316  sudo systemctl reset-failed
+  317  systemctl --failed
+  318  exit
+  319  cd ~/Lab4/
+  320  script -a lab4_session.log
+  321  clear
+  322  cd ..
+  323  clear
+  324  cd ~/Lab4/
+  325  script -a lab4_session.log
+  326  sudo reboot
+  327  clear
+  328  cd ../
+  329  sudo reboot
+  330  cd ~/Lab4 && script -a lab4_session.log
+  331  cp /etc/fstab fstab.txt
+  332  cp /etc/sysctl.d/99-swappiness.conf .
+  333  history > commands.txt

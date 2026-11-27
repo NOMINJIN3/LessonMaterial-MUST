@@ -1,0 +1,4 @@
+  PV         VG        Fmt  Attr PSize   PFree 
+  /dev/vda3  ubuntu-vg lvm2 a--  <23.00g     0 
+  /dev/vdb   data_vg   lvm2 a--   <2.00g <2.00g
+  /dev/vdc   data_vg   lvm2 a--   <2.00g <2.00g

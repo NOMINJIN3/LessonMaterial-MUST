@@ -1,0 +1,7 @@
+Filesystem               Size  Used Avail Use% Mounted on
+/dev/mapper/data_vg-web  2.8G  201M  2.5G   8% /srv/www
+  VG      #PV #LV #SN Attr   VSize VFree  
+  data_vg   2   2   0 wz--n- 3.99g 116.00m
+  LV   VG      Attr       LSize  Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  logs data_vg -wi-ao----  1.00g                                                    
+  web  data_vg -wi-ao---- <2.88g                                                    

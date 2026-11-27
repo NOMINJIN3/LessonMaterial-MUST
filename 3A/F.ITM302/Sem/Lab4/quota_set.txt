@@ -1,0 +1,9 @@
+*** Report for user quotas on device /dev/vdd1
+Block grace time: 7days; Inode grace time: 7days
+                        Space limits                File limits
+User            used    soft    hard  grace    used  soft  hard  grace
+----------------------------------------------------------------------
+root      --     20K      0K      0K              2     0     0       
+student   --      4K    200M    250M              1     0     0       
+
+

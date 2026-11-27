@@ -1,0 +1,609 @@
+Script started on 2026-11-27 07:26:34+00:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="81" LINES="24"]
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mlsblk -f | tee before_cleanup.txt[27m
+[7msudo vgs; sudo lvs[27m
+[7mgrep -n share /etc/fstab[27m[A[Alsblk -f | tee before_cleanup.txt
+sudo vgs; sudo lvs
+grep -n share /etc/fstab
+[?2004l]133;C\]666;vte.shell.preexec!\NAME                      FSTYPE      FSVER    LABEL UUID                                   FSAVAIL FSUSE% MOUNTPOINTS
+loop0                     squashfs    4.0                                                         0   100% /snap/bare/5
+loop1                     squashfs    4.0                                                         0   100% /snap/core24/1643
+loop2                     squashfs    4.0                                                         0   100% /snap/firefox/9171
+loop3                     squashfs    4.0                                                         0   100% /snap/gnome-46-2404/177
+loop4                     squashfs    4.0                                                         0   100% /snap/gtk-common-themes/1535
+loop5                     squashfs    4.0                                                         0   100% /snap/hwctl/131
+loop7                     squashfs    4.0                                                         0   100% /snap/thunderbird/1312
+loop8                     squashfs    4.0                                                         0   100% /snap/mesa-2404/1839
+loop9                     squashfs    4.0                                                         0   100% /snap/snapd/27710
+loop10                    squashfs    4.0                                                         0   100% /snap/hwctl/146
+sr0                                                                                                        
+vda                                                                                                        
+├─vda1                                                                                                     
+├─vda2                    ext4        1.0            51e59422-d1b4-49c3-9f76-5974f34a58ab      1.7G     5% /boot
+└─vda3                    LVM2_member LVM2 001       EA216b-rhR1-120g-MySW-6lgy-eGwR-izgzkW                
+  └─ubuntu--vg-ubuntu--lv ext4        1.0            66e9d919-6c6b-422f-a498-30e23f9c312e     11.5G    44% /
+vdb                       LVM2_member LVM2 001       lldTyW-C93S-e5cN-T7TP-UjrZ-Er7r-uIDCaQ                
+└─data_vg-share           ext4        1.0      share d38d7ebf-ca86-474a-b90d-bb33f1e114f2      2.5G     0% /data/share
+vdc                       LVM2_member LVM2 001       XNrfB5-B9p5-Grgq-CbAR-7cih-4QpN-1TsfY2                
+└─data_vg-share           ext4        1.0      share d38d7ebf-ca86-474a-b90d-bb33f1e114f2      2.5G     0% /data/share
+vdd                                                                                                        
+]133;C\]666;vte.shell.preexec!\[sudo: authenticate] Password: ****    
+  VG        #PV #LV #SN Attr   VSize   VFree 
+  data_vg     2   1   0 wz--n-   3.99g <1.29g
+  ubuntu-vg   1   1   0 wz--n- <23.00g     0 
+  LV        VG        Attr       LSize   Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  share     data_vg   -wi-ao----   2.70g                                                    
+  ubuntu-lv ubuntu-vg -wi-ao---- <23.00g                                                    
+]133;C\]666;vte.shell.preexec!\[32m[K14[m[K[36m[K:[m[K/dev/data_vg/[01;31m[Kshare[m[K /data/[01;31m[Kshare[m[K ext4 defaults,nofail 0 2
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo cp /etc/fstab /etc/fstab.bak[27m
+[7msudo umount /data/share[27m
+[7msudo nano /etc/fstab[27m[A[Asudo cp /etc/fstab /etc/fstab.bak
+sudo umount /data/share
+sudo nano /etc/fstab
+[?2004l]133;C\]666;vte.shell.preexec!\]133;C\]666;vte.shell.preexec!\]133;C\]666;vte.shell.preexec!\[?2004h[?1049h[22;0;0t[1;24r(B[m[4l[?7h[39;49m[?1h=[?1h=[?25l[39;49m(B[m[H[2J[22;34H(B[0;7m[ Reading... ](B[m[22;33H(B[0;7m[ Read 14 lines ](B[m[H(B[0;7m  GNU nano 8.7.1                       /etc/fstab                                [1;80H(B[m[23d(B[0;7m^G(B[m Help[14G(B[0;7m^O(B[m Write Out (B[0;7m^F(B[m Where Is  (B[0;7m^K(B[m Cut[53G(B[0;7m^T(B[m Execute   (B[0;7m^C(B[m Location[24d(B[0;7m^X(B[m Exit[14G(B[0;7m^R(B[m Read File (B[0;7m^\(B[m Replace   (B[0;7m^U(B[m Paste     (B[0;7m^J(B[m Justify   (B[0;7m^/(B[m Go To Line[2d[36m# /etc/fstab: static file system information.[3d#[4d# Use 'blkid' to print the universally unique identifier for a[5d# device; this may be used with UUID= as a more robust way to name devices[6d# that works even if disks are added and removed. See fstab(5).[7d#[8d# <file system> <mount point>   <type>  <options>       <dump>  <pass>[9d# / was on /dev/ubuntu-vg/ubuntu-lv during curtin installation[10d[39m(B[m/dev/disk/by-id/dm-uuid-LVM-ex36zrLVAZruhgLhOPtusaOV0JcPDXDVWo3R12W1Ip6e6WC0EScw(B[0;7m>[11;1H(B[0m[36m# /boot was on /dev/vda2 during curtin installation[12d[39m(B[m/dev/disk/by-uuid/51e59422-d1b4-49c3-9f76-5974f34a58ab /boot ext4 defaults 0 1[13d/swap.img[38;5;208m       [39m(B[mnone[38;5;208m    [39m(B[mswap[38;5;208m    [39m(B[msw[38;5;208m      [39m(B[m0[38;5;208m       [39m(B[m0[14d[36m#UUID=11111111-2222-3333-4444-555555555555 /srv/backupdisk ext4 defaults 0 2[15d[39m(B[m/dev/data_vg/share /data/share ext4 defaults,nofail 0 2[2d[?12l[?25h[?25l[?12l[?25h[3d[?25l[?12l[?25h[4d[?25l[?12l[?25h[5d[?25l[?12l[?25h[6d[?25l[?12l[?25h[7d[?25l[?12l[?25h[8d[?25l[?12l[?25h[9d[?25l[?12l[?25h[10d[?25l[?12l[?25h[11d[?25l[?12l[?25h[12d[?25l[?12l[?25h[13d[?25l[?12l[?25h[14d[?25l[?12l[?25h[15d[?25l[1;51H(B[0;7m*[80G(B[m[?12l[?25h[15d[36m#/dev/data_vg/share /data/share ext4 defaults,nofail 0 2#[39m(B[m[?25l[23;14H   (B[0;7mM-D(B[m DOS Format  (B[0;7mM-A(B[m Append      (B[0;7mM-B(B[m Backup File (B[0;7m^T(B[m Browse[K[24;2H(B[0;7mC(B[m Cancel       (B[0;7mM-M(B[m Mac Format  (B[0;7mM-P(B[m Prepend     (B[0;7m^Q(B[m Discard buffer[K[23;74H[A(B[0;7mWrite to File: /etc/fstab                                                        [22;26H(B[m[?12l[?25h[?25l[33G[1K (B[0;7m[ Writing... ](B[m[K[1;51H(B[0;7m [80G(B[m[22;32H(B[0;7m[ Wrote 14 lines ](B[m[23;14H(B[0;7m^O(B[m Write Out (B[0;7m^F(B[m Where Is  (B[0;7m^K(B[m Cut       (B[0;7m^T(B[m Execute   (B[0;7m^C(B[m Location[24;2H(B[0;7mX(B[m Exit      (B[0;7m^R(B[m Read File (B[0;7m^\(B[m Replace   (B[0;7m^U(B[m Paste     (B[0;7m^J(B[m Justify   (B[0;7m^/(B[m Go To Line[?12l[?25h[15;2H[?25l[22d[J[24d[?12l[?25h[24;1H[?1049l[23;0;0t[?1l>[?2004l]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo findmnt --verify[27m
+[7msudo systemctl daemon-reload[27m[Asudo findmnt --verify
+sudo systemctl daemon-reload
+[?2004l]133;C\]666;vte.shell.preexec!\none
+   [W] non-bind mount source /swap.img is a directory or regular file
+   [W] your fstab has been modified, but systemd still uses the old version;
+       use 'systemctl daemon-reload' to reload
+
+0 parse errors, 0 errors, 2 warnings
+]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo lvremove -y data_vg/share[27m
+[7msudo vgremove data_vg[27m
+[7msudo pvremove /dev/vdb /dev/vdc[27m[A[Asudo lvremove -y data_vg/share
+sudo vgremove data_vg
+sudo pvremove /dev/vdb /dev/vdc
+[?2004l]133;C\]666;vte.shell.preexec!\  Logical volume "share" successfully removed.
+]133;C\]666;vte.shell.preexec!\  Volume group "data_vg" successfully removed
+]133;C\]666;vte.shell.preexec!\  Labels on physical volume "/dev/vdb" successfully wiped.
+  Labels on physical volume "/dev/vdc" successfully wiped.
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ sudo vgs
+[?2004l]133;C\]666;vte.shell.preexec!\  VG        #PV #LV #SN Attr   VSize   VFree
+  ubuntu-vg   1   1   0 wz--n- <23.00g    0 
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mlsblk -f[27mlsblk -f
+[?2004l]133;C\]666;vte.shell.preexec!\NAME FSTYPE FSVER LABEL UUID                                   FSAVAIL FSUSE% MOUNTPOINTS
+loop0
+     squash 4.0                                                      0   100% /snap/bare/5
+loop1
+     squash 4.0                                                      0   100% /snap/core24/1643
+loop2
+     squash 4.0                                                      0   100% /snap/firefox/9171
+loop3
+     squash 4.0                                                      0   100% /snap/gnome-46-2404/177
+loop4
+     squash 4.0                                                      0   100% /snap/gtk-common-themes/1535
+loop5
+     squash 4.0                                                      0   100% /snap/hwctl/131
+loop7
+     squash 4.0                                                      0   100% /snap/thunderbird/1312
+loop8
+     squash 4.0                                                      0   100% /snap/mesa-2404/1839
+loop9
+     squash 4.0                                                      0   100% /snap/snapd/27710
+loop10
+     squash 4.0                                                      0   100% /snap/hwctl/146
+sr0                                                                           
+vda                                                                           
+├─vda1
+│                                                                             
+├─vda2
+│    ext4   1.0         51e59422-d1b4-49c3-9f76-5974f34a58ab      1.7G     5% /boot
+└─vda3
+  │  LVM2_m LVM2        EA216b-rhR1-120g-MySW-6lgy-eGwR-izgzkW                
+  └─ubuntu--vg-ubuntu--lv
+     ext4   1.0         66e9d919-6c6b-422f-a498-30e23f9c312e     11.5G    44% /
+vdb                                                                           
+vdc                                                                           
+vdd                                                                           
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ clear
+[?2004l]133;C\]666;vte.shell.preexec!\[H[2J[3J]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo parted /dev/vdd --script mklabel gpt mkpart data ext4 1M[27m[7mi[27m[7mB 100%[27m[A]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ sudo parted /dev/vdd --script mklabel gpt mkpart data ext4 1MiB 100%
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo mkfs.ext4 -L data /dev/vdd1[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo mkfs.ext4 -L data /dev/vdd1
+[?2004l]133;C\]666;vte.shell.preexec!\mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:      0/523776             done                            
+Creating filesystem with 523776 4k blocks and 131072 inodes
+Filesystem UUID: 708b4cfd-34dc-4d00-a7bb-a1f3543dffdf
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912
+
+Allocating group tables:  0/16     done                            
+Writing inode tables:  0/16     done                            
+Creating journal (8192 blocks): done
+Writing superblocks and filesystem accounting information:  0/16     done
+
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo mkdir -p /data[27msudo mkdir -p /data
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo mount /dev/vdd1 /data[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo mount /dev/vdd1 /data
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ df -hT /a[Kdata
+[?2004l]133;C\]666;vte.shell.preexec!\Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/vdd1      ext4  2.0G  532K  1.9G   1% /data
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo pvcreate /dev/vdb /dev/vdc[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo pvcreate /dev/vdb /dev/vdc
+[?2004l]133;C\]666;vte.shell.preexec!\  Physical volume "/dev/vdb" successfully created.
+  Physical volume "/dev/vdc" successfully created.
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo vgcreate data_vg /dev/vdb /dev/vdc[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo vgcreate data_vg /dev/vdb /dev/vdc
+[?2004l]133;C\]666;vte.shell.preexec!\  Volume group "data_vg" successfully created
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo pvs | tee pvs.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo pvs | tee pvs.txt
+[?2004l]133;C\]666;vte.shell.preexec!\  PV         VG        Fmt  Attr PSize   PFree 
+  /dev/vda3  ubuntu-vg lvm2 a--  <23.00g     0 
+  /dev/vdb   data_vg   lvm2 a--   <2.00g <2.00g
+  /dev/vdc   data_vg   lvm2 a--   <2.00g <2.00g
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo vgs | tee vgs.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo vgs | tee vgs.txt
+[?2004l]133;C\]666;vte.shell.preexec!\  VG        #PV #LV #SN Attr   VSize   VFree
+  data_vg     2   0   0 wz--n-   3.99g 3.99g
+  ubuntu-vg   1   1   0 wz--n- <23.00g    0 
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo lvcreate -n web  -L 2G data_vg[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo lvcreate -n web  -L 2G data_vg
+[?2004l]133;C\]666;vte.shell.preexec!\  Logical volume "web" created.
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo lvcreate -n logs -L 1G data_vg[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo lvcreate -n logs -L 1G data_vg
+[?2004l]133;C\]666;vte.shell.preexec!\  Logical volume "logs" created.
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo mkfs.ext4 /dev/data_vg/web[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo mkfs.ext4 /dev/data_vg/web
+[?2004l]133;C\]666;vte.shell.preexec!\mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:      0/524288             done                            
+Creating filesystem with 524288 4k blocks and 131072 inodes
+Filesystem UUID: 0d0f0bd9-df99-4350-9590-803dfdd39a63
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912
+
+Allocating group tables:  0/16     done                            
+Writing inode tables:  0/16     done                            
+Creating journal (16384 blocks): done
+Writing superblocks and filesystem accounting information:  0/16     done
+
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo mkfs.ext4 /dev/data_vg/logs[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo mkfs.ext4 /dev/data_vg/logs
+[?2004l]133;C\]666;vte.shell.preexec!\mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:      0/262144             done                            
+Creating filesystem with 262144 4k blocks and 65536 inodes
+Filesystem UUID: b3b4b9dd-8695-4970-8f77-8900bf754d6c
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376
+
+Allocating group tables: 0/8   done                            
+Writing inode tables: 0/8   done                            
+Creating journal (8192 blocks): done
+Writing superblocks and filesystem accounting information: 0/8   done
+
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo mkdir -p /srv/www /srv/logs[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo mkdir -p /srv/www /srv/logs
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo lvs | tee lvs.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo lvs | tee lvs.txt
+[?2004l]133;C\]666;vte.shell.preexec!\  LV        VG        Attr       LSize   Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  logs      data_vg   -wi-a-----   1.00g                                                    
+  web       data_vg   -wi-a-----   2.00g                                                    
+  ubuntu-lv ubuntu-vg -wi-ao---- <23.00g                                                    
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ ^?[K[7msudo blkid /dev/vdd1 /dev/data_vg/web /dev/data_vg/logs | tee[27m[7m [27m[7mblkid.txt[27m[A]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ sudo blkid /dev/vdd1 /dev/data_vg/web /dev/data_vg/logs | tee blkid.txt
+[?2004l]133;C\]666;vte.shell.preexec!\/dev/vdd1: LABEL="data" UUID="708b4cfd-34dc-4d00-a7bb-a1f3543dffdf" BLOCK_SIZE="4096" TYPE="ext4" PARTLABEL="data" PARTUUID="5d88751b-94d3-4b44-9ec8-472619f6d3e7"
+/dev/data_vg/web: UUID="0d0f0bd9-df99-4350-9590-803dfdd39a63" BLOCK_SIZE="4096" TYPE="ext4"
+/dev/data_vg/logs: UUID="b3b4b9dd-8695-4970-8f77-8900bf754d6c" BLOCK_SIZE="4096" TYPE="ext4"
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [K]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo cp /etc/fstab /etc/fstab.bak.lab4[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo cp /etc/fstab /etc/fstab.bak.lab4
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo tee -a /etc/fstab <<'EOF'[27m
+
+[7m# Lab4[27m
+[7mUUID=708b4cfd-34dc-4d00-a7bb-a1f3543dffdf  /data      ext4  defaults,usrquota,nofail  0 2[27m
+[7mUUID=0d0f0bd9-df99-4350-9590-803dfdd39a63  /srv/www   ext4  defaults,nofail           0 2[27m
+[7mUUID=b3b4b9dd-8695-4970-8f77-8900bf754d6c  /srv/logs  ext4  defaults,nofail           0 2[27m
+[7mEOF[27m[A[A[A[A[A[A]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ sudo tee -a /etc/fstab <<'EOF'
+
+# Lab4
+UUID=708b4cfd-34dc-4d00-a7bb-a1f3543dffdf  /data      ext4  defaults,usrquota,nofail  0 2
+UUID=0d0f0bd9-df99-4350-9590-803dfdd39a63  /srv/www   ext4  defaults,nofail           0 2
+UUID=b3b4b9dd-8695-4970-8f77-8900bf754d6c  /srv/logs  ext4  defaults,nofail           0 2
+EOF
+[?2004l]133;C\]666;vte.shell.preexec!\
+# Lab4
+UUID=708b4cfd-34dc-4d00-a7bb-a1f3543dffdf  /data      ext4  defaults,usrquota,nofail  0 2
+UUID=0d0f0bd9-df99-4350-9590-803dfdd39a63  /srv/www   ext4  defaults,nofail           0 2
+UUID=b3b4b9dd-8695-4970-8f77-8900bf754d6c  /srv/logs  ext4  defaults,nofail           0 2
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo findmnt --verify[27msudo findmnt --verify
+[?2004l]133;C\]666;vte.shell.preexec!\none
+   [W] non-bind mount source /swap.img is a directory or regular file
+   [W] your fstab has been modified, but systemd still uses the old version;
+       use 'systemctl daemon-reload' to reload
+
+0 parse errors, 0 errors, 2 warnings
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo systemctl daemon-reload[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo systemctl daemon-reload
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo umount /data[27msudo umount /data
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ sudo mounr[Kt -a
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ df -hT [K[K[K[K[K[K[K[7mdf -hT /data /srv/www /srv/logs | tee df_step2.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cdf -hT /data /srv/www /srv/logs | tee df_step2.txt
+[?2004l]133;C\]666;vte.shell.preexec!\Filesystem               Type  Size  Used Avail Use% Mounted on
+/dev/vdd1                ext4  2.0G  532K  1.9G   1% /data
+/dev/mapper/data_vg-web  ext4  2.0G  536K  1.8G   1% /srv/www
+/dev/mapper/data_vg-logs ext4  974M  280K  906M   1% /srv/logs
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mfindmnt /data -o TARGET,OPTIONS[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cfindmnt /data -o TARGET,OPTIONS
+[?2004l]133;C\]666;vte.shell.preexec!\TARGET OPTIONS
+/data  rw,relatime,quota,usrquota
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mcp /etc/fstab fstab.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccp /etc/fstab fstab.txt
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mgit add . && git commit -m "Step 1-2: /data partition, data_vg, web/logs LV, fstab UUID"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit add . && git commit -m "Step 1-2: /data partition, data_vg, web/logs LV, fstab UUID"
+[?2004l]133;C\]666;vte.shell.preexec!\Author identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: unable to auto-detect email address (got 'nomi@ubuntu.(none)')
+]666;vte.shell.postexec=128\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mgit config --global user.name "Nominjin"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit config --global user.name "Nominjin"
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ git config --global usseer[K[K[K[Ker.email ""t"s"."n"o"m"i"n"j"i"n"2"0"0"6"@"g"m"a"i"l"."c"o"m"[C
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mfree -h | tee swap_before.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cfree -h | tee swap_before.txt
+[?2004l]133;C\]666;vte.shell.preexec!\               total        used        free      shared  buff/cache   available
+Mem:           3.3Gi       1.3Gi       371Mi        49Mi       2.0Gi       2.0Gi
+Swap:          2.0Gi        74Mi       1.9Gi
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo fallocate -l 1G /swapfile[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo fallocate -l 1G /swapfile
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo chmod 600 /swapfile[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo chmod 600 /swapfile
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo mkswap /swapfile[27msudo mkswap /swapfile
+[?2004l]133;C\]666;vte.shell.preexec!\Setting up swapspace version 1, size = 1024 MiB (1073737728 bytes)
+no label, UUID=9816ebfe-5ea5-4580-a46c-08094bee49f7
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo swapon /swapfile[27msudo swapon /swapfile
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ 
+[?2004l]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ swapon --shoe[Kw
+[?2004l]133;C\]666;vte.shell.preexec!\NAME      TYPE  SIZE  USED PRIO
+/swap.img file    2G 74.3M   -1
+/swapfile file 1024M    0B   -1
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mgrep swapfile /etc/fstab || echo '/swapfile  none  swap  sw  0 0' | sudo tee -a /etc/fstab[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgrep swapfile /etc/fstab || echo '/swapfile  none  swap  sw  0 0' | sudo tee -a /etc/fstab
+[?2004l]133;C\]666;vte.shell.preexec!\/swapfile  none  swap  sw  0 0
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mecho 'vm.swappiness=20' | sudo tee /etc/sysctl.d/99-swappiness.conf[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cecho 'vm.swappiness=20' | sudo tee /etc/sysctl.d/99-swappiness.conf
+[?2004l]133;C\]666;vte.shell.preexec!\vm.swappiness=20
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo sysctl --system > /dev/null[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo sysctl --system > /dev/null
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mcat /proc/sys/vm/swappiness[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccat /proc/sys/vm/swappiness
+[?2004l]133;C\]666;vte.shell.preexec!\20
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo findmnt --verify[27msudo findmnt --verify
+[?2004l]133;C\]666;vte.shell.preexec!\none
+   [W] target specified more than once
+   [W] non-bind mount source /swap.img is a directory or regular file
+none
+   [W] non-bind mount source /swapfile is a directory or regular file
+   [W] your fstab has been modified, but systemd still uses the old version;
+       use 'systemctl daemon-reload' to reload
+
+0 parse errors, 0 errors, 4 warnings
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mswapon --show > swap_after.txt; free -h >> swap_after.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cswapon --show > swap_after.txt; free -h >> swap_after.txt
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mgit add . && git commit -m "Step 3: 1G swapfile, swappiness=20"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit add . && git commit -m "Step 3: 1G swapfile, swappiness=20"
+[?2004l]133;C\]666;vte.shell.preexec!\[main (root-commit) 50882bb] Step 3: 1G swapfile, swappiness=20
+ 10 files changed, 328 insertions(+)
+ create mode 100644 before_cleanup.txt
+ create mode 100644 blkid.txt
+ create mode 100644 df_step2.txt
+ create mode 100644 fstab.txt
+ create mode 100644 lab4_session.log
+ create mode 100644 lvs.txt
+ create mode 100644 pvs.txt
+ create mode 100644 swap_after.txt
+ create mode 100644 swap_before.txt
+ create mode 100644 vgs.txt
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ 
+[?2004l]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo apt install -y quota[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo apt install -y quota
+[?2004l]133;C\]666;vte.shell.preexec!\Reading package lists... 0%Reading package lists... 100%                              Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 50%Building dependency tree... 50%                                Reading state information... 0%Reading state information... 0%                                Solving dependencies... 0%Solving dependencies... 10%                            Installing:
+[32m  quota
+[0m
+Suggested packages:
+  libnet-ldap-perl  default-mta  | mail-transport-agent
+
+Summary:
+  Upgrading: 0, Installing: 1, Removing: 0, Not Upgrading: 10
+  Download size: 212 kB
+  Space needed: 1,233 kB / 11.3 GB available
+
+[33m0% [Working][0m[33m0% [Connecting to mn.archive.ubuntu.com][0m[33m0% [Connecting to mn.archive.ubuntu.com][0m[33m0% [Connecting to mn.archive.ubuntu.com][0m[33m0% [Connecting to mn.archive.ubuntu.com][0m[33m0% [Connecting to mn.archive.ubuntu.com][0m[33m0% [Connecting to mn.archive.ubuntu.com][0m[33m0% [Connecting to mn.archive.ubuntu.com][0m[33m0% [Connecting to mn.archive.ubuntu.com][0m[33m0% [Connecting to mn.archive.ubuntu.com][0m[33m0% [Connecting to mn.archive.ubuntu.com][0m[33m0% [Connecting to mn.archive.ubuntu.com][0m[33m0% [Connecting to mn.archive.ubuntu.com][0m[33m0% [Connecting to mn.archive.ubuntu.com][0m[33m0% [Connecting to mn.archive.ubuntu.com][0m[33m0% [Connecting to mn.archive.ubuntu.com][0m[33m0% [Connecting to mn.archive.ubuntu.com][0m[33m0% [Connecting to mn.archive.ubuntu.com][0m[33m0% [Connecting to mn.archive.ubuntu.com][0m[33m0% [Connecting to mn.archive.ubuntu.com][0m[33m0% [Connecting to mn.archive.ubuntu.com][0m[33m0% [Connecting to mn.archive.ubuntu.com (91.189.92.23)][0m[33m                                                       0% [Waiting for headers][0m                        Get:1 http://mn.archive.ubuntu.com/ubuntu resolute/main amd64 quota amd64 4.09-1build1 [212 kB]
+[33m5% [1 quota 12.1 kB/212 kB 6%][0m[33m13% [1 quota 35.6 kB/212 kB 17%][0m[33m29% [1 quota 76.5 kB/212 kB 36%]                                                                                                        12.7 kB/s 10s[0m[33m65% [1 quota 173 kB/212 kB 82%]                                                                                                          12.7 kB/s 3s[0m[33m100% [Working]                                                                                                                           12.7 kB/s 0s[0m                                                                                                                                                     Fetched 212 kB in 13s (16.8 kB/s)
+Preconfiguring packages ...
+
+7[0;38r8[1ASelecting previously unselected package quota.
+(Reading database… (Reading database… 5%(Reading database… 10%(Reading database… 15%(Reading database… 20%(Reading database… 25%(Reading database… 30%(Reading database… 35%(Reading database… 40%(Reading database… 45%(Reading database… 50%(Reading database… 55%(Reading database… 60%(Reading database… 65%(Reading database… 70%(Reading database… 75%(Reading database… 80%(Reading database… 85%(Reading database… 90%(Reading database… 95%(Reading database… 100%(Reading database… 171673 files and directories currently installed.)
+Preparing to unpack …/quota_4.09-1build1_amd64.deb…
+7[39;0f[42m[30mProgress: [  0%][49m[39m [                                                                                                                                ] 87[39;0f[42m[30mProgress: [ 20%][49m[39m [█████████████████████████▌                                                                                                      ] 8Unpacking quota (4.09-1build1)…
+7[39;0f[42m[30mProgress: [ 40%][49m[39m [███████████████████████████████████████████████████▏                                                                            ] 8Setting up quota (4.09-1build1)…
+7[39;0f[42m[30mProgress: [ 60%][49m[39m [████████████████████████████████████████████████████████████████████████████▊                                                   ] 87[39;0f[42m[30mProgress: [ 80%][49m[39m [██████████████████████████████████████████████████████████████████████████████████████████████████████▍                         ] 8Processing triggers for man-db (2.13.1-1build1)…
+
+7[0;39r8[1A[JScanning processes... [                                                                                                                              ]Scanning processes... [                                                                                                                              ]Scanning processes... [                                                                                                                              ]Scanning processes... [=                                                                                                                             ]Scanning processes... [=                                                                                                                             ]Scanning processes... [==                                                                                                                            ]Scanning processes... [==                                                                                                                            ]Scanning processes... [===                                                                                                                           ]Scanning processes... [===                                                                                                                           ]Scanning processes... [====                                                                                                                          ]Scanning processes... [====                                                                                                                          ]Scanning processes... [====                                                                                                                          ]Scanning processes... [=====                                                                                                                         ]Scanning processes... [=====                                                                                                                         ]Scanning processes... [======                                                                                                                        ]Scanning processes... [======                                                                                                                        ]Scanning processes... [=======                                                                                                                       ]Scanning processes... [=======                                                                                                                       ]Scanning processes... [========                                                                                                                      ]Scanning processes... [========                                                                                                                      ]Scanning processes... [=========                                                                                                                     ]Scanning processes... [=========                                                                                                                     ]Scanning processes... [=========                                                                                                                     ]Scanning processes... [==========                                                                                                                    ]Scanning processes... [==========                                                                                                                    ]Scanning processes... [===========                                                                                                                   ]Scanning processes... [===========                                                                                                                   ]Scanning processes... [============                                                                                                                  ]Scanning processes... [============                                                                                                                  ]Scanning processes... [=============                                                                                                                 ]Scanning processes... [=============                                                                                                                 ]Scanning processes... [==============                                                                                                                ]Scanning processes... [==============                                                                                                                ]Scanning processes... [==============                                                                                                                ]Scanning processes... [===============                                                                                                               ]Scanning processes... [===============                                                                                                               ]Scanning processes... [================                                                                                                              ]Scanning processes... [================                                                                                                              ]Scanning processes... [=================                                                                                                             ]Scanning processes... [=================                                                                                                             ]Scanning processes... [==================                                                                                                            ]Scanning processes... [==================                                                                                                            ]Scanning processes... [==================                                                                                                            ]Scanning processes... [===================                                                                                                           ]Scanning processes... [===================                                                                                                           ]Scanning processes... [====================                                                                                                          ]Scanning processes... [====================                                                                                                          ]Scanning processes... [=====================                                                                                                         ]Scanning processes... [=====================                                                                                                         ]Scanning processes... [======================                                                                                                        ]Scanning processes... [======================                                                                                                        ]Scanning processes... [=======================                                                                                                       ]Scanning processes... [=======================                                                                                                       ]Scanning processes... [=======================                                                                                                       ]Scanning processes... [========================                                                                                                      ]Scanning processes... [========================                                                                                                      ]Scanning processes... [=========================                                                                                                     ]Scanning processes... [=========================                                                                                                     ]Scanning processes... [==========================                                                                                                    ]Scanning processes... [==========================                                                                                                    ]Scanning processes... [===========================                                                                                                   ]Scanning processes... [===========================                                                                                                   ]Scanning processes... [============================                                                                                                  ]Scanning processes... [============================                                                                                                  ]Scanning processes... [============================                                                                                                  ]Scanning processes... [=============================                                                                                                 ]Scanning processes... [=============================                                                                                                 ]Scanning processes... [==============================                                                                                                ]Scanning processes... [==============================                                                                                                ]Scanning processes... [===============================                                                                                               ]Scanning processes... [===============================                                                                                               ]Scanning processes... [================================                                                                                              ]Scanning processes... [================================                                                                                              ]Scanning processes... [================================                                                                                              ]Scanning processes... [=================================                                                                                             ]Scanning processes... [=================================                                                                                             ]Scanning processes... [==================================                                                                                            ]Scanning processes... [==================================                                                                                            ]Scanning processes... [===================================                                                                                           ]Scanning processes... [===================================                                                                                           ]Scanning processes... [====================================                                                                                          ]Scanning processes... [====================================                                                                                          ]Scanning processes... [=====================================                                                                                         ]Scanning processes... [=====================================                                                                                         ]Scanning processes... [=====================================                                                                                         ]Scanning processes... [======================================                                                                                        ]Scanning processes... [======================================                                                                                        ]Scanning processes... [=======================================                                                                                       ]Scanning processes... [=======================================                                                                                       ]Scanning processes... [========================================                                                                                      ]Scanning processes... [========================================                                                                                      ]Scanning processes... [=========================================                                                                                     ]Scanning processes... [=========================================                                                                                     ]Scanning processes... [==========================================                                                                                    ]Scanning processes... [==========================================                                                                                    ]Scanning processes... [==========================================                                                                                    ]Scanning processes... [===========================================                                                                                   ]Scanning processes... [===========================================                                                                                   ]Scanning processes... [============================================                                                                                  ]Scanning processes... [============================================                                                                                  ]Scanning processes... [=============================================                                                                                 ]Scanning processes... [=============================================                                                                                 ]Scanning processes... [==============================================                                                                                ]Scanning processes... [==============================================                                                                                ]Scanning processes... [==============================================                                                                                ]Scanning processes... [===============================================                                                                               ]Scanning processes... [===============================================                                                                               ]Scanning processes... [================================================                                                                              ]Scanning processes... [================================================                                                                              ]Scanning processes... [=================================================                                                                             ]Scanning processes... [=================================================                                                                             ]Scanning processes... [==================================================                                                                            ]Scanning processes... [==================================================                                                                            ]Scanning processes... [===================================================                                                                           ]Scanning processes... [===================================================                                                                           ]Scanning processes... [===================================================                                                                           ]Scanning processes... [====================================================                                                                          ]Scanning processes... [====================================================                                                                          ]Scanning processes... [=====================================================                                                                         ]Scanning processes... [=====================================================                                                                         ]Scanning processes... [======================================================                                                                        ]Scanning processes... [======================================================                                                                        ]Scanning processes... [=======================================================                                                                       ]Scanning processes... [=======================================================                                                                       ]Scanning processes... [========================================================                                                                      ]Scanning processes... [========================================================                                                                      ]Scanning processes... [========================================================                                                                      ]Scanning processes... [=========================================================                                                                     ]Scanning processes... [=========================================================                                                                     ]Scanning processes... [==========================================================                                                                    ]Scanning processes... [==========================================================                                                                    ]Scanning processes... [===========================================================                                                                   ]Scanning processes... [===========================================================                                                                   ]Scanning processes... [============================================================                                                                  ]Scanning processes... [============================================================                                                                  ]Scanning processes... [============================================================                                                                  ]Scanning processes... [=============================================================                                                                 ]Scanning processes... [=============================================================                                                                 ]Scanning processes... [==============================================================                                                                ]Scanning processes... [==============================================================                                                                ]Scanning processes... [===============================================================                                                               ]Scanning processes... [===============================================================                                                               ]Scanning processes... [================================================================                                                              ]Scanning processes... [================================================================                                                              ]Scanning processes... [=================================================================                                                             ]Scanning processes... [=================================================================                                                             ]Scanning processes... [=================================================================                                                             ]Scanning processes... [==================================================================                                                            ]Scanning processes... [==================================================================                                                            ]Scanning processes... [===================================================================                                                           ]Scanning processes... [===================================================================                                                           ]Scanning processes... [====================================================================                                                          ]Scanning processes... [====================================================================                                                          ]Scanning processes... [=====================================================================                                                         ]Scanning processes... [=====================================================================                                                         ]Scanning processes... [======================================================================                                                        ]Scanning processes... [======================================================================                                                        ]Scanning processes... [======================================================================                                                        ]Scanning processes... [=======================================================================                                                       ]Scanning processes... [=======================================================================                                                       ]Scanning processes... [========================================================================                                                      ]Scanning processes... [========================================================================                                                      ]Scanning processes... [=========================================================================                                                     ]Scanning processes... [=========================================================================                                                     ]Scanning processes... [==========================================================================                                                    ]Scanning processes... [==========================================================================                                                    ]Scanning processes... [==========================================================================                                                    ]Scanning processes... [===========================================================================                                                   ]Scanning processes... [===========================================================================                                                   ]Scanning processes... [============================================================================                                                  ]Scanning processes... [============================================================================                                                  ]Scanning processes... [=============================================================================                                                 ]Scanning processes... [=============================================================================                                                 ]Scanning processes... [==============================================================================                                                ]Scanning processes... [==============================================================================                                                ]Scanning processes... [===============================================================================                                               ]Scanning processes... [===============================================================================                                               ]Scanning processes... [===============================================================================                                               ]Scanning processes... [================================================================================                                              ]Scanning processes... [================================================================================                                              ]Scanning processes... [=================================================================================                                             ]Scanning processes... [=================================================================================                                             ]Scanning processes... [==================================================================================                                            ]Scanning processes... [==================================================================================                                            ]Scanning processes... [===================================================================================                                           ]Scanning processes... [===================================================================================                                           ]Scanning processes... [====================================================================================                                          ]Scanning processes... [====================================================================================                                          ]Scanning processes... [====================================================================================                                          ]Scanning processes... [=====================================================================================                                         ]Scanning processes... [=====================================================================================                                         ]Scanning processes... [======================================================================================                                        ]Scanning processes... [======================================================================================                                        ]Scanning processes... [=======================================================================================                                       ]Scanning processes... [=======================================================================================                                       ]Scanning processes... [========================================================================================                                      ]Scanning processes... [========================================================================================                                      ]Scanning processes... [========================================================================================                                      ]Scanning processes... [=========================================================================================                                     ]Scanning processes... [=========================================================================================                                     ]Scanning processes... [==========================================================================================                                    ]Scanning processes... [==========================================================================================                                    ]Scanning processes... [===========================================================================================                                   ]Scanning processes... [===========================================================================================                                   ]Scanning processes... [============================================================================================                                  ]Scanning processes... [============================================================================================                                  ]Scanning processes... [=============================================================================================                                 ]Scanning processes... [=============================================================================================                                 ]Scanning processes... [=============================================================================================                                 ]Scanning processes... [==============================================================================================                                ]Scanning processes... [==============================================================================================                                ]Scanning processes... [===============================================================================================                               ]Scanning processes... [===============================================================================================                               ]Scanning processes... [================================================================================================                              ]Scanning processes... [================================================================================================                              ]Scanning processes... [=================================================================================================                             ]Scanning processes... [=================================================================================================                             ]Scanning processes... [==================================================================================================                            ]Scanning processes... [==================================================================================================                            ]Scanning processes... [==================================================================================================                            ]Scanning processes... [===================================================================================================                           ]Scanning processes... [===================================================================================================                           ]Scanning processes... [====================================================================================================                          ]Scanning processes... [====================================================================================================                          ]Scanning processes... [=====================================================================================================                         ]Scanning processes... [=====================================================================================================                         ]Scanning processes... [======================================================================================================                        ]Scanning processes... [======================================================================================================                        ]Scanning processes... [======================================================================================================                        ]Scanning processes... [=======================================================================================================                       ]Scanning processes... [=======================================================================================================                       ]Scanning processes... [========================================================================================================                      ]Scanning processes... [========================================================================================================                      ]Scanning processes... [=========================================================================================================                     ]Scanning processes... [=========================================================================================================                     ]Scanning processes... [==========================================================================================================                    ]Scanning processes... [==========================================================================================================                    ]Scanning processes... [===========================================================================================================                   ]Scanning processes... [===========================================================================================================                   ]Scanning processes... [===========================================================================================================                   ]Scanning processes... [============================================================================================================                  ]Scanning processes... [============================================================================================================                  ]Scanning processes... [=============================================================================================================                 ]Scanning processes... [=============================================================================================================                 ]Scanning processes... [==============================================================================================================                ]Scanning processes... [==============================================================================================================                ]Scanning processes... [===============================================================================================================               ]Scanning processes... [===============================================================================================================               ]Scanning processes... [================================================================================================================              ]Scanning processes... [================================================================================================================              ]Scanning processes... [================================================================================================================              ]Scanning processes... [=================================================================================================================             ]Scanning processes... [=================================================================================================================             ]Scanning processes... [==================================================================================================================            ]Scanning processes... [==================================================================================================================            ]Scanning processes... [===================================================================================================================           ]Scanning processes... [===================================================================================================================           ]Scanning processes... [====================================================================================================================          ]Scanning processes... [====================================================================================================================          ]Scanning processes... [====================================================================================================================          ]Scanning processes... [=====================================================================================================================         ]Scanning processes... [=====================================================================================================================         ]Scanning processes... [======================================================================================================================        ]Scanning processes... [======================================================================================================================        ]Scanning processes... [=======================================================================================================================       ]Scanning processes... [=======================================================================================================================       ]Scanning processes... [========================================================================================================================      ]Scanning processes... [========================================================================================================================      ]Scanning processes... [=========================================================================================================================     ]Scanning processes... [=========================================================================================================================     ]Scanning processes... [=========================================================================================================================     ]Scanning processes... [==========================================================================================================================    ]Scanning processes... [==========================================================================================================================    ]Scanning processes... [===========================================================================================================================   ]Scanning processes... [===========================================================================================================================   ]Scanning processes... [============================================================================================================================  ]Scanning processes... [============================================================================================================================  ]Scanning processes... [============================================================================================================================= ]Scanning processes... [============================================================================================================================= ]Scanning processes... [==============================================================================================================================]Scanning processes...                                                                                                                                 
+Scanning linux images... [                                                                                                                           ]Scanning linux images... [=========================================                                                                                  ]Scanning linux images... [==================================================================================                                         ]Scanning linux images... [===========================================================================================================================]Scanning linux images...                                                                                                                              
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo adduser student[27msudo adduser student
+[?2004l]133;C\]666;vte.shell.preexec!\New password: 
+BAD PASSWORD: The password is shorter than 8 characters
+Retype new password: 
+passwd: password updated successfully
+Changing the user information for student
+Enter the new value, or press ENTER for the default
+	Full Name []: 
+	Room Number []: 
+	Work Phone []: 
+	Home Phone []: 
+	Other []: 
+Is the information correct? [Y/n] Y
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo mkdir /data/student && sudo chown student:student /data/student[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo mkdir /data/student && sudo chown student:student /data/student
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo mount -o remount /data[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo mount -o remount /data
+[?2004l]133;C\]666;vte.shell.preexec!\mount: (hint) your fstab has been modified, but systemd still uses
+       the old version; use 'systemctl daemon-reload' to reload.
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo quotacheck -cum /data[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo quotacheck -cum /data
+[?2004l]133;C\]666;vte.shell.preexec!\quotacheck: Cannot stat() mounted device tmpfs: No such file or directory
+quotacheck: Cannot stat() mounted device tmpfs: No such file or directory
+quotacheck: Your kernel probably supports ext4 quota feature but you are using external quota files. Please switch your filesystem to use ext4 quota feature as external quota files on ext4 are deprecated. You can enable the feature by unmounting the file system and running 'tune2fs -O quota <device>'.
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mls -la /data                       # aquota.user үүссэн эсэхийг харах[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cls -la /data                       # aquota.user үүссэн эсэхийг харах
+[?2004l]133;C\]666;vte.shell.preexec!\total 36
+drwxr-xr-x  4 root    root     4096 Nov 27 07:47 [0m[01;34m.[0m
+drwxr-xr-x 21 root    root     4096 Nov 27 07:43 [01;34m..[0m
+-rw-------  1 root    root     7168 Nov 27 07:47 aquota.user
+drwx------  2 root    root    16384 Nov 27 07:32 [01;34mlost+found[0m
+drwxr-xr-x  2 student student  4096 Nov 27 07:47 [01;34mstudent[0m
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo umount /data[27msudo umount /data
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo tune2fs -O quota /dev/vdd1[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo tune2fs -O quota /dev/vdd1
+[?2004l]133;C\]666;vte.shell.preexec!\tune2fs 1.47.2 (1-Jan-2025)
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo tune2fs -l /dev/vdd1 | grep -i features   # "quota" гэж харагдах ёстой[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo tune2fs -l /dev/vdd1 | grep -i features   # "quota" гэж харагдах ёстой
+[?2004l]133;C\]666;vte.shell.preexec!\Filesystem [01;31m[Kfeatures[m[K:      has_journal ext_attr resize_inode dir_index orphan_file filetype extent 64bit flex_bg metadata_csum_seed sparse_super large_file huge_file dir_nlink extra_isize quota metadata_csum
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo mount /data[27msudo mount /data
+[?2004l]133;C\]666;vte.shell.preexec!\mount: (hint) your fstab has been modified, but systemd still uses
+       the old version; use 'systemctl daemon-reload' to reload.
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ ^C[?2004l[?2004h[?2004l
+]666;vte.shell.postexec=130\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo systemctl daemon-reload[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo systemctl daemon-reload
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mdf -hT /data                        # /dev/vdd1 холбогдсон эсэх[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cdf -hT /data                        # /dev/vdd1 холбогдсон эсэх
+[?2004l]133;C\]666;vte.shell.preexec!\Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/vdd1      ext4  2.0G  560K  1.9G   1% /data
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo rm -f /data/aquota.user[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo rm -f /data/aquota.user
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo quotaon -p /data[27msudo quotaon -p /data
+[?2004l]133;C\]666;vte.shell.preexec!\quotaon: Cannot stat() mounted device tmpfs: No such file or directory
+quotaon: Cannot stat() mounted device tmpfs: No such file or directory
+group quota on /data (/dev/vdd1) is on
+user quota on /data (/dev/vdd1) is on
+project quota on /data (/dev/vdd1) is off
+]666;vte.shell.postexec=2\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo setquota -u student 204800 256000 0 0 /data[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo setquota -u student 204800 256000 0 0 /data
+[?2004l]133;C\]666;vte.shell.preexec!\setquota: Cannot stat() mounted device tmpfs: No such file or directory
+setquota: Cannot stat() mounted device tmpfs: No such file or directory
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo repquota -s /data 2>/dev/null | tee quota_set.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo repquota -s /data 2>/dev/null | tee quota_set.txt
+[?2004l]133;C\]666;vte.shell.preexec!\*** Report for user quotas on device /dev/vdd1
+Block grace time: 7days; Inode grace time: 7days
+                        Space limits                File limits
+User            used    soft    hard  grace    used  soft  hard  grace
+----------------------------------------------------------------------
+root      --     20K      0K      0K              2     0     0       
+student   --      4K    200M    250M              1     0     0       
+
+
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo -u student dd if=/dev/zero of=/data/student/a.bin bs=1M count=220 2>&1 | tee quota_test.txt[27m
+[7msudo -u student quota -s 2>/dev/null | tee -a quota_test.txt[27m[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo -u student dd if=/dev/zero of=/data/student/a.bin bs=1M count=220 2>&1 | tee quota_test.txt
+sudo -u student quota -s 2>/dev/null | tee -a quota_test.txt
+[?2004l]133;C\]666;vte.shell.preexec!\220+0 records in
+220+0 records out
+230686720 bytes (231 MB, 220 MiB) copied, 0.136571 s, 1.7 GB/s
+]133;C\]666;vte.shell.preexec!\Disk quotas for user student (uid 1001): 
+     Filesystem   space   quota   limit   grace   files   quota   limit   grace
+      /dev/vdd1    221M*   200M    250M   7days       2       0       0        
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo -u student dd if=/dev/zero of=/data/student/b.bin bs=1M count=100 2>&1 | tee -a quota_test.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo -u student dd if=/dev/zero of=/data/student/b.bin bs=1M count=100 2>&1 | tee -a quota_test.txt
+[?2004l]133;C\]666;vte.shell.preexec!\dd: IO error: Disk quota exceeded
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo -u student quota -s 2>/dev/null | tee -a quota_test.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo -u student quota -s 2>/dev/null | tee -a quota_test.txt
+[?2004l]133;C\]666;vte.shell.preexec!\Disk quotas for user student (uid 1001): 
+     Filesystem   space   quota   limit   grace   files   quota   limit   grace
+      /dev/vdd1    250M*   200M    250M   6days       3       0       0        
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mls -lh /data/student | tee -a quota_test.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cls -lh /data/student | tee -a quota_test.txt
+[?2004l]133;C\]666;vte.shell.preexec!\total 249M
+-rw-r--r-- 1 student student 220M Nov 27 07:53 a.bin
+-rw-r--r-- 1 student student  29M Nov 27 07:55 b.bin
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ sudo rm  /dtat[K[K[Kaata[K[K[Kr[Kta/student/*.bin[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[7msudo rm /data/student/*.bin[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo rm /data/student/*.bin
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mgit add . && git commit -m "Step 4: ext4 quota, student 200M/250M, exceed test"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit add . && git commit -m "Step 4: ext4 quota, student 200M/250M, exceed test"
+[?2004l]133;C\]666;vte.shell.preexec!\[main d287693] Step 4: ext4 quota, student 200M/250M, exceed test
+ 3 files changed, 178 insertions(+), 1 deletion(-)
+ create mode 100644 quota_set.txt
+ create mode 100644 quota_test.txt
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo dd if=/dev/urandom of=/srv/www/t.bin bs=1M count=200[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo dd if=/dev/urandom of=/srv/www/t.bin bs=1M count=200
+[?2004l]133;C\]666;vte.shell.preexec!\200+0 records in
+200+0 records out
+209715200 bytes (210 MB, 200 MiB) copied, 0.391844 s, 536 MB/s
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msha256sum /srv/www/t.bin | tee sha_before.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csha256sum /srv/www/t.bin | tee sha_before.txt
+[?2004l]133;C\]666;vte.shell.preexec!\5aa55a5eb3b0fcd5f55cb801fa0cce0e0bb7fc9c4535b619f6860c2f5881bdb2  /srv/www/t.bin
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7m{ df -h /srv/www; sudo vgs data_vg; sudo lvs data_vg; } 2>/dev/null | tee extend_before.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C{ df -h /srv/www; sudo vgs data_vg; sudo lvs data_vg; } 2>/dev/null | tee extend_before.txt
+[?2004l]133;C\]666;vte.shell.preexec!\Filesystem               Size  Used Avail Use% Mounted on
+/dev/mapper/data_vg-web  2.0G  201M  1.6G  11% /srv/www
+  VG      #PV #LV #SN Attr   VSize VFree   
+  data_vg   2   2   0 wz--n- 3.99g 1016.00m
+  LV   VG      Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  logs data_vg -wi-ao---- 1.00g                                                    
+  web  data_vg -wi-ao---- 2.00g                                                    
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo lvextend -r -L +900M /dev/data_vg/web[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo lvextend -r -L +900M /dev/data_vg/web
+[?2004l]133;C\]666;vte.shell.preexec!\  File system ext4 found on data_vg/web mounted at /srv/www.
+  Size of logical volume data_vg/web changed from 2.00 GiB (512 extents) to <2.88 GiB (737 extents).
+  Extending file system ext4 to <2.88 GiB (3091202048 bytes) on data_vg/web...
+resize2fs /dev/data_vg/web
+resize2fs 1.47.2 (1-Jan-2025)
+Filesystem at /dev/data_vg/web is mounted on /srv/www; on-line resizing required
+old_desc_blocks = 1, new_desc_blocks = 1
+The filesystem on /dev/data_vg/web is now 754688 (4k) blocks long.
+
+resize2fs done
+  Extended file system ext4 on data_vg/web.
+  Logical volume data_vg/web successfully resized.
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7m{ df -h /srv/www; sudo vgs data_vg; sudo lvs data_vg; } 2>/dev/null | tee extend_after.txt[27m
+[7msha256sum /srv/www/t.bin | tee sha_after.txt[27m
+[7mdiff sha_before.txt sha_after.txt && echo "Өгөгдөл бүрэн бүтэн ✅"[27m[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C{ df -h /srv/www; sudo vgs data_vg; sudo lvs data_vg; } 2>/dev/null | tee extend_after.txt
+sha256sum /srv/www/t.bin | tee sha_after.txt
+diff sha_before.txt sha_after.txt && echo "Өгөгдөл бүрэн бүтэн ✅"
+[?2004l]133;C\]666;vte.shell.preexec!\Filesystem               Size  Used Avail Use% Mounted on
+/dev/mapper/data_vg-web  2.8G  201M  2.5G   8% /srv/www
+  VG      #PV #LV #SN Attr   VSize VFree  
+  data_vg   2   2   0 wz--n- 3.99g 116.00m
+  LV   VG      Attr       LSize  Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  logs data_vg -wi-ao----  1.00g                                                    
+  web  data_vg -wi-ao---- <2.88g                                                    
+]133;C\]666;vte.shell.preexec!\5aa55a5eb3b0fcd5f55cb801fa0cce0e0bb7fc9c4535b619f6860c2f5881bdb2  /srv/www/t.bin
+]133;C\]666;vte.shell.preexec!\Өгөгдөл бүрэн бүтэн ✅
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo rm /srv/www/t.bin[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo rm /srv/www/t.bin
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mgit add . && git commit -m "Step 5: lvextend -r +900M web online, sha256 verified"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit add . && git commit -m "Step 5: lvextend -r +900M web online, sha256 verified"
+[?2004l]133;C\]666;vte.shell.preexec!\[main 3f91cdb] Step 5: lvextend -r +900M web online, sha256 verified
+ 5 files changed, 53 insertions(+), 1 deletion(-)
+ create mode 100644 extend_after.txt
+ create mode 100644 extend_before.txt
+ create mode 100644 sha_after.txt
+ create mode 100644 sha_before.txt
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ exit
+[?2004l]133;C\]666;vte.shell.preexec!\exit
+
+Script done on 2026-11-27 08:00:48+00:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-11-27 08:12:59+00:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="81" LINES="25"]
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ clear
+[?2004l]133;C\]666;vte.shell.preexec!\[H[2J[3J]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ cd ..
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi\]0;nomi@ubuntu:~\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~[01;32mnomi@ubuntu[00m:[01;34m~[00m$ clear
+[?2004l]133;C\]666;vte.shell.preexec!\[H[2J[3J]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi\]0;nomi@ubuntu:~\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~[01;32mnomi@ubuntu[00m:[01;34m~[00m$ cd [K ~/ls[K[KLab4/
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mscript -a lab4_session.log[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cscript -a lab4_session.log
+[?2004l]133;C\]666;vte.shell.preexec!\Script started, output log file is 'lab4_session.log'.
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7m{ df -hT /data /srv/www /srv/logs; swapon --show; cat /proc/s[27m[7my[27m[7ms/vm/swappiness; sudo quotaon -p /data; sudo repquota -s /data; systemctl --fail[27m[7me[27m[7md; } 2>/dev/null | tee after_reboot.txt[27m[A[A{ df -hT /data /srv/www /srv/logs; swapon --show; cat /proc/sys/vm/swappiness; sudo quotaon -p /data; sudo repquota -s /data; systemctl --failed; } 2>/dev/null | tee after_reboot.txt
+[?2004l]133;C\]666;vte.shell.preexec!\Filesystem               Type  Size  Used Avail Use% Mounted on
+/dev/vdd1                ext4  2.0G  552K  1.9G   1% /data
+/dev/mapper/data_vg-web  ext4  2.8G  536K  2.7G   1% /srv/www
+/dev/mapper/data_vg-logs ext4  974M  280K  906M   1% /srv/logs
+NAME      TYPE  SIZE USED PRIO
+/swap.img file    2G   0B   -1
+/swapfile file 1024M   0B   -1
+20
+[sudo: authenticate] Password: *************             ***   ****    
+group quota on /data (/dev/vdd1) is on
+user quota on /data (/dev/vdd1) is on
+project quota on /data (/dev/vdd1) is off
+*** Report for user quotas on device /dev/vdd1
+Block grace time: 7days; Inode grace time: 7days
+                        Space limits                File limits
+User            used    soft    hard  grace    used  soft  hard  grace
+----------------------------------------------------------------------
+root      --     20K      0K      0K              2     0     0       
+student   --      4K    200M    250M              1     0     0       
+
+
+  UNIT                 LOAD   ACTIVE SUB    DESCRIPTION
+● quotaon@data.service loaded failed failed Enable File System Quotas
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+1 loaded units listed.
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mjournalctl -b -u quotaon@data.service --no-pager | tee quotao[27m[7mn[27m[7m_error.txt[27m[A]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ journalctl -b -u quotaon@data.service --no-pager | tee quotaon_error.txt
+[?2004l]133;C\]666;vte.shell.preexec!\NoScript started on 2026-11-27 08:13:40+00:00 [TERM="xterm-256color" TTY="/dev/pts/1" COLUMNS="81" LINES="25"]
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7m{ df -hT /data /srv/www /srv/logs; swapon --show; cat /proc/s[27m[7my[27m[7ms/vm/swappiness; sudo quotaon -p /data; sudo repquota -s /data; systemctl --fail[27m[7me[27m[7md; } 2>/dev/null | tee after_reboot.txt[27m[A[A{ df -hT /data /srv/www /srv/logs; swapon --show; cat /proc/sys/vm/swappiness; sudo quotaon -p /data; sudo repquota -s /data; systemctl --failed; } 2>/dev/null | tee after_reboot.txt
+[?2004l]133;C\]666;vte.shell.preexec!\Filesystem               Type  Size  Used Avail Use% Mounted on
+/dev/vdd1                ext4  2.0G  552K  1.9G   1% /data
+/dev/mapper/data_vg-web  ext4  2.8G  536K  2.7G   1% /srv/www
+/dev/mapper/data_vg-logs ext4  974M  280K  906M   1% /srv/logs
+NAME      TYPE  SIZE USED PRIO
+/swap.img file    2G   0B   -1
+/swapfile file 1024M   0B   -1
+20
+[sudo: authenticate] Password: *************             ***   ****    
+group quota on /data (/dev/vdd1) is on
+user quota on /data (/dev/vdd1) is on
+project quota on /data (/dev/vdd1) is off
+*** Report for user quotas on device /dev/vdd1
+Block grace time: 7days; Inode grace time: 7days
+                        Space limits                File limits
+User            used    soft    hard  grace    used  soft  hard  grace
+----------------------------------------------------------------------
+root      --     20K      0K      0K              2     0     0       
+student   --      4K    200M    250M              1     0     0       
+
+
+  UNIT                 LOAD   ACTIVE SUB    DESCRIPTION
+● quotaon@data.service loaded failed failed Enable File System Quotas
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+1 loaded units listed.
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mjournalctl -b -u quotaon@data.service --no-pager | tee quotao[27m[7mn[27m[7m_error.txt[27m[A]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ journalctl -b -u quotaon@data.service --no-pager | tee quotaon_error.txt
+[?2004l]133;C\]666;vte.shell.preexec!\Nov 27 08:11:39 ubuntu systemd[1]: Starting quotaon@data.service - Enable File System Quotas...
+Nov 27 08:11:39 ubuntu quotaon[1023]: quotaon: Cannot stat() mounted device tmpfs: No such file or directory
+Nov 27 08:11:39 ubuntu quotaon[1023]: quotaon: Cannot stat() mounted device tmpfs: No such file or directory
+Nov 27 08:11:39 ubuntu quotaon[1023]: quotaon: using . on /dev/vdd1 [/data]: File exists
+Nov 27 08:11:39 ubuntu systemd[1]: quotaon@data.service: Main process exited, code=exited, status=1/FAILURE
+Nov 27 08:11:39 ubuntu systemd[1]: quotaon@data.service: Failed with result 'exit-code'.
+Nov 27 08:11:39 ubuntu systemd[1]: Failed to start quotaon@data.service - Enable File System Quotas.
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo systemctl mask quotaon@data.service[27m
+[7msudo systemctl reset-failed[27m
+[7msystemctl --failed[27m[A[A]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ sudo systemctl mask quotaon@data.service
+sudo systemctl reset-failed
+systemctl --failed
+[?2004l]133;C\]666;vte.shell.preexec!\Created symlink '/etc/systemd/system/quotaon@data.service' → '/dev/null'.
+]133;C\]666;vte.shell.preexec!\]133;C\]666;vte.shell.preexec!\[?1h=[4m [0m[4m [0m[4mUNIT[0m[4m [0m[4mLOAD[0m[4m [0m[4mACTIVE[0m[4m [0m[4mSUB[0m[4m [0m[4mDESCRIPTION[0m[m
+[m
+0 loaded units listed.[m
+[K[?1l>]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mexit[27m
+[7msudo reboot[27m
+[7m# асаасны дараа:[27m
+[7mcd ~/Lab4 && script -a lab4_session.log[27m
+[7m{ systemctl --failed; sudo quotaon -p /data; sudo repquota -s /data; } 2>/dev/nul[27m[7ml[27m[7m | tee after_reboot2.txt[27m[A[A[A[A[Aexit
+sudo reboot
+# асаасны дараа:
+cd ~/Lab4 && script -a lab4_session.log
+{ systemctl --failed; sudo quotaon -p /data; sudo repquota -s /data; } 2>/dev/null | tee after_reboot2.txt
+[?2004l]133;C\]666;vte.shell.preexec!\exit
+
+Script done on 2026-11-27 08:15:27+00:00 [COMMAND_EXIT_CODE="0"]
+v 27 08:11:39 ubuntu systemd[1]: Starting quotaon@data.service - Enable File System Quotas...
+Nov 27 08:11:39 ubuntu quotaon[1023]: quotaon: Cannot stat() mounted device tmpfs: No such file or directory
+Nov 27 08:11:39 ubuntu quotaon[1023]: quotaon: Cannot stat() mounted device tmpfs: No such file or directory
+Nov 27 08:11:39 ubuntu quotaon[1023]: quotaon: using . on /dev/vdd1 [/data]: File exists
+Nov 27 08:11:39 ubuntu systemd[1]: quotaon@data.service: Main process exited, code=exited, status=1/FAILURE
+Nov 27 08:11:39 ubuntu systemd[1]: quotaon@data.service: Failed with result 'exit-code'.
+Nov 27 08:11:39 ubuntu systemd[1]: Failed to start quotaon@data.service - Enable File System Quotas.
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo systemctl mask quotaon@data.service[27m
+[7msudo systemctl reset-failed[27m
+[7msystemctl --failed[27m[A[A]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ sudo systemctl mask quotaon@data.service
+sudo systemctl reset-failed
+systemctl --failed
+[?2004l]133;C\]666;vte.shell.preexec!\Created symlink '/etc/systemd/system/quotaon@data.service' → '/dev/null'.
+]133;C\]666;vte.shell.preexec!\]133;C\]666;vte.shell.preexec!\[?1h=[4m [0m[4m [0m[4mUNIT[0m[4m [0m[4mLOAD[0m[4m [0m[4mACTIVE[0m[4m [0m[4mSUB[0m[4m [0m[4mDESCRIPTION[0m[m
+[m
+0 loaded units listed.[m
+[K[?1l>]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7mexit[27m
+[7msudo reboot[27m
+[7m# асаасны дараа:[27m
+[7mcd ~/Lab4 && script -a lab4_session.log[27m
+[7m{ systemctl --failed; sudo quotaon -p /data; sudo repquota -s /data; } 2>/dev/nul[27m[7ml[27m[7m | tee after_reboot2.txt[27m[A[A[A[A[Aexit
+sudo reboot
+# асаасны дараа:
+cd ~/Lab4 && script -a lab4_session.log
+{ systemctl --failed; sudo quotaon -p /data; sudo repquota -s /data; } 2>/dev/null | tee after_reboot2.txt
+[?2004l]133;C\]666;vte.shell.preexec!\exit
+Script done.
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ sudo reboot
+[?2004l]133;C\]666;vte.shell.preexec!\[sudo: authenticate] Password: *************             
+sudo: Authentication failed, try again.
+[sudo: authenticate] Password: ****    
+[0;1;38:5:185mOperation inhibited by "nomi" (PID 2705 "gnome-session-s", user nomi), reason is "user session inhibited".[0m
+[0;1;38:5:185mUser nomi is logged in on tty2.[0m
+[0;1;31mPlease retry operation after closing inhibitors and logging out other users.[0m
+[0;1;31m'systemd-inhibit' can be used to list active inhibitors.[0m
+[0;1;31mAlternatively, ignore inhibitors and users with 'systemctl reboot -i'.[0m
+]666;vte.shell.postexec=1\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7msudo reboot[27msudo reboot
+[?2004l]133;C\]666;vte.shell.preexec!\[0;1;38:5:185mOperation inhibited by "nomi" (PID 2705 "gnome-session-s", user nomi), reason is "user session inhibited".[0m
+[0;1;38:5:185mUser nomi is logged in on tty2.[0m
+[0;1;31mPlease retry operation after closing inhibitors and logging out other users.[0m
+[0;1;31m'systemd-inhibit' can be used to list active inhibitors.[0m
+[0;1;31mAlternatively, ignore inhibitors and users with 'systemctl reboot -i'.[0m
+]666;vte.shell.postexec=1\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ clear
+[?2004l]133;C\]666;vte.shell.preexecScript started on 2026-11-27 08:19:04+00:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="81" LINES="25"]
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ [7m{ systemctl --failed; sudo quotaon -p /data; sudo repquota -s[27m[7m [27m[7m/data; } 2>/dev/null | tee after_reboot2.txt[27m[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C{ systemctl --failed; sudo quotaon -p /data; sudo repquota -s /data; } 2>/dev/null | tee after_reboot2.txt
+[?2004l]133;C\]666;vte.shell.preexec!\  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+[sudo: authenticate] Password: ****    
+group quota on /data (/dev/vdd1) is on
+user quota on /data (/dev/vdd1) is on
+project quota on /data (/dev/vdd1) is off
+*** Report for user quotas on device /dev/vdd1
+Block grace time: 7days; Inode grace time: 7days
+                        Space limits                File limits
+User            used    soft    hard  grace    used  soft  hard  grace
+----------------------------------------------------------------------
+root      --     20K      0K      0K              2     0     0       
+student   --      4K    200M    250M              1     0     0       
+
+
+]666;vte.shell.postexec=0\]7;file://ubuntu/home/nomi/Lab4\]0;nomi@ubuntu:~/Lab4\]666;vte.shell.precmd!\[?2004h]0;nomi@ubuntu: ~/Lab4[01;32mnomi@ubuntu[00m:[01;34m~/Lab4[00m$ exir[Kt
+[?2004l]133;C\]666;vte.shell.preexec!\exit
+
+Script done on 2026-11-27 08:20:50+00:00 [COMMAND_EXIT_CODE="0"]

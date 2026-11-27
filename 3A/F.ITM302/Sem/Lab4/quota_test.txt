@@ -1,0 +1,13 @@
+220+0 records in
+220+0 records out
+230686720 bytes (231 MB, 220 MiB) copied, 0.136571 s, 1.7 GB/s
+Disk quotas for user student (uid 1001): 
+     Filesystem   space   quota   limit   grace   files   quota   limit   grace
+      /dev/vdd1    221M*   200M    250M   7days       2       0       0        
+dd: IO error: Disk quota exceeded
+Disk quotas for user student (uid 1001): 
+     Filesystem   space   quota   limit   grace   files   quota   limit   grace
+      /dev/vdd1    250M*   200M    250M   6days       3       0       0        
+total 249M
+-rw-r--r-- 1 student student 220M Nov 27 07:53 a.bin
+-rw-r--r-- 1 student student  29M Nov 27 07:55 b.bin

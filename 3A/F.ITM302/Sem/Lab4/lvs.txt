@@ -1,0 +1,4 @@
+  LV        VG        Attr       LSize   Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  logs      data_vg   -wi-a-----   1.00g                                                    
+  web       data_vg   -wi-a-----   2.00g                                                    
+  ubuntu-lv ubuntu-vg -wi-ao---- <23.00g                                                    

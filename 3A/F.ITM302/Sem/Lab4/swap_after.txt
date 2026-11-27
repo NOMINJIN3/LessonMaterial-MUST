@@ -1,0 +1,6 @@
+NAME      TYPE  SIZE  USED PRIO
+/swap.img file    2G 74.3M   -1
+/swapfile file 1024M    0B   -1
+               total        used        free      shared  buff/cache   available
+Mem:           3.3Gi       1.3Gi       365Mi        50Mi       2.0Gi       2.0Gi
+Swap:          3.0Gi        74Mi       2.9Gi

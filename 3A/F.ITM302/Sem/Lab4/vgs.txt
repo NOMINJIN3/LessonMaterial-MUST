@@ -1,0 +1,3 @@
+  VG        #PV #LV #SN Attr   VSize   VFree
+  data_vg     2   0   0 wz--n-   3.99g 3.99g
+  ubuntu-vg   1   1   0 wz--n- <23.00g    0 

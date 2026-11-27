@@ -1,0 +1,3 @@
+/dev/vdd1: LABEL="data" UUID="708b4cfd-34dc-4d00-a7bb-a1f3543dffdf" BLOCK_SIZE="4096" TYPE="ext4" PARTLABEL="data" PARTUUID="5d88751b-94d3-4b44-9ec8-472619f6d3e7"
+/dev/data_vg/web: UUID="0d0f0bd9-df99-4350-9590-803dfdd39a63" BLOCK_SIZE="4096" TYPE="ext4"
+/dev/data_vg/logs: UUID="b3b4b9dd-8695-4970-8f77-8900bf754d6c" BLOCK_SIZE="4096" TYPE="ext4"

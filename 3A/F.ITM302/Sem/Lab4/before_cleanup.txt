@@ -1,0 +1,22 @@
+NAME                      FSTYPE      FSVER    LABEL UUID                                   FSAVAIL FSUSE% MOUNTPOINTS
+loop0                     squashfs    4.0                                                         0   100% /snap/bare/5
+loop1                     squashfs    4.0                                                         0   100% /snap/core24/1643
+loop2                     squashfs    4.0                                                         0   100% /snap/firefox/9171
+loop3                     squashfs    4.0                                                         0   100% /snap/gnome-46-2404/177
+loop4                     squashfs    4.0                                                         0   100% /snap/gtk-common-themes/1535
+loop5                     squashfs    4.0                                                         0   100% /snap/hwctl/131
+loop7                     squashfs    4.0                                                         0   100% /snap/thunderbird/1312
+loop8                     squashfs    4.0                                                         0   100% /snap/mesa-2404/1839
+loop9                     squashfs    4.0                                                         0   100% /snap/snapd/27710
+loop10                    squashfs    4.0                                                         0   100% /snap/hwctl/146
+sr0                                                                                                        
+vda                                                                                                        
+├─vda1                                                                                                     
+├─vda2                    ext4        1.0            51e59422-d1b4-49c3-9f76-5974f34a58ab      1.7G     5% /boot
+└─vda3                    LVM2_member LVM2 001       EA216b-rhR1-120g-MySW-6lgy-eGwR-izgzkW                
+  └─ubuntu--vg-ubuntu--lv ext4        1.0            66e9d919-6c6b-422f-a498-30e23f9c312e     11.5G    44% /
+vdb                       LVM2_member LVM2 001       lldTyW-C93S-e5cN-T7TP-UjrZ-Er7r-uIDCaQ                
+└─data_vg-share           ext4        1.0      share d38d7ebf-ca86-474a-b90d-bb33f1e114f2      2.5G     0% /data/share
+vdc                       LVM2_member LVM2 001       XNrfB5-B9p5-Grgq-CbAR-7cih-4QpN-1TsfY2                
+└─data_vg-share           ext4        1.0      share d38d7ebf-ca86-474a-b90d-bb33f1e114f2      2.5G     0% /data/share
+vdd                                                                                                        
